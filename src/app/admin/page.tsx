@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { getAdminPendingCounts } from "@/lib/directory/admin-counts";
 import { heroSlides } from "@/content/site";
 
 const cards = [
@@ -19,6 +20,7 @@ const cards = [
 export default async function AdminHomePage() {
   if (!(await isAdminAuthenticated())) redirect("/admin/login");
   const writeReady = Boolean(process.env.SANITY_API_WRITE_TOKEN);
+  const pending = await getAdminPendingCounts();
   return (
     <main>
       <h2 className="font-serif text-3xl text-maroon">Dashboard</h2>
@@ -31,6 +33,27 @@ export default async function AdminHomePage() {
           content.
         </p>
       ) : null}
+
+      {(pending.changeRequests > 0 || pending.pendingUsers > 0) && (
+        <section className="mt-6 grid gap-3 sm:grid-cols-2">
+          <Link
+            href="/admin/directory/requests"
+            className="rounded-3xl border border-red-200 bg-red-50 p-5 shadow-sm hover:bg-red-100"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide text-red-700">Pending approvals</p>
+            <p className="mt-1 font-serif text-3xl text-red-800">{pending.changeRequests}</p>
+            <p className="mt-1 text-sm text-red-700">Member profile / family change requests</p>
+          </Link>
+          <Link
+            href="/admin/directory/users"
+            className="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm hover:bg-amber-100"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">Pending sign-ups</p>
+            <p className="mt-1 font-serif text-3xl text-amber-900">{pending.pendingUsers}</p>
+            <p className="mt-1 text-sm text-amber-800">Directory login accounts awaiting approval</p>
+          </Link>
+        </section>
+      )}
 
       <section className="mt-8">
         <div className="mb-3 flex items-end justify-between gap-3">

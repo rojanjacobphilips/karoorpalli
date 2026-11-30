@@ -45,6 +45,9 @@ export default async function AdminDirectoryPage({
           <Link href="/admin/directory/new" className="rounded-full bg-maroon px-4 py-2 text-sm text-ivory">
             Add family
           </Link>
+          <Link href="/admin/directory/requests" className="rounded-full border border-maroon px-4 py-2 text-sm text-maroon">
+            Change requests
+          </Link>
           <Link href="/admin/directory/users" className="rounded-full border border-maroon px-4 py-2 text-sm text-maroon">
             Login users
           </Link>

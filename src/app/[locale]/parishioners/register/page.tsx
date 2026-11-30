@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SimplePage } from "@/components/SimplePage";
 import { requireLocale } from "@/lib/locale-page";
-import { startRegistrationAction } from "../actions";
 
 export default async function ParishionersRegisterPage({
   params,
@@ -30,15 +29,16 @@ export default async function ParishionersRegisterPage({
       locale={locale}
       title={{ en: "Register for directory", ml: "ഡയറക്ടറി രജിസ്റ്റർ" }}
       body={{
-        en: "Enter the church membership code, mobile and email already recorded by the parish. We will email a one-time code.",
-        ml: "ഓഫീസിൽ രേഖപ്പെടുത്തിയ ചർച്ച് കോഡ്, മൊബൈൽ, ഇമെയിൽ നൽകുക. OTP ഇമെയിലിലേക്ക് അയയ്ക്കും.",
+        en: "Enter the church membership code, mobile and email already recorded by the parish. Email verification by OTP is mandatory.",
+        ml: "ഓഫീസിൽ രേഖപ്പെടുത്തിയ ചർച്ച് കോഡ്, മൊബൈൽ, ഇമെയിൽ നൽകുക. ഇമെയിൽ OTP നിർബന്ധമാണ്.",
       }}
     >
       {message ? (
         <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{message}</p>
       ) : null}
       <form
-        action={startRegistrationAction}
+        method="post"
+        action="/api/directory/register-otp"
         className="mt-6 max-w-md space-y-3 rounded-3xl bg-card p-6 shadow-[var(--shadow)]"
       >
         <input type="hidden" name="locale" value={locale} />

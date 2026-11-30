@@ -14,6 +14,7 @@ export default async function ParishionersLoginPage({
   const sp = await searchParams;
   const error = typeof sp.error === "string" ? sp.error : "";
   const registered = sp.registered === "1";
+  const resetDone = sp.reset === "1";
 
   const message =
     error === "1"
@@ -34,9 +35,13 @@ export default async function ParishionersLoginPage({
               : "Account already exists — please sign in."
             : registered
               ? locale === "ml"
-                ? "രജിസ്ട്രേഷൻ ലഭിച്ചു. അംഗീകാരത്തിന് ശേഷം ലോഗിൻ ചെയ്യാം."
-                : "Registration received. You can sign in after parish approval."
-              : null;
+                ? "രജിസ്ട്രേഷൻ ലഭിച്ചു. ഇമെയിൽ സ്ഥിരീകരിച്ചു. അംഗീകാരത്തിന് ശേഷം ലോഗിൻ ചെയ്യാം."
+                : "Sign-up received and email verified. You can sign in after parish approval."
+              : resetDone
+                ? locale === "ml"
+                  ? "പാസ്‌വേഡ് അപ്‌ഡേറ്റ് ചെയ്തു. ഇപ്പോൾ ലോഗിൻ ചെയ്യുക."
+                  : "Password updated. You can sign in now."
+                : null;
 
   return (
     <SimplePage
@@ -68,12 +73,15 @@ export default async function ParishionersLoginPage({
         <button type="submit" className="rounded-full bg-maroon px-5 py-2.5 text-sm text-ivory">
           Sign in
         </button>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-sm">
+          <Link href={`/${locale}/parishioners/register`} className="font-semibold text-maroon hover:underline">
+            Sign up
+          </Link>
+          <Link href={`/${locale}/parishioners/forgot-password`} className="text-muted hover:text-maroon hover:underline">
+            Forgot password?
+          </Link>
+        </div>
       </form>
-      <p className="mt-4 text-sm text-muted">
-        <Link href={`/${locale}/parishioners/register`} className="text-maroon hover:underline">
-          Need an account? Register
-        </Link>
-      </p>
     </SimplePage>
   );
 }

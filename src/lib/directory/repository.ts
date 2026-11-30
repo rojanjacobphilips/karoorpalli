@@ -1,5 +1,6 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { execute, queryRows } from "@/lib/db";
+import { toDateOnly } from "@/lib/directory/dates";
 import type {
   DirectoryUserRecord,
   FamilyInput,
@@ -14,9 +15,8 @@ function emptyToNull(value?: string | null) {
   return v ? v : null;
 }
 
-function dateOrNull(value?: string | null) {
-  const v = value?.trim();
-  return v || null;
+function dateOrNull(value?: string | null | Date) {
+  return toDateOnly(value);
 }
 
 export async function listFamilies() {
@@ -476,6 +476,22 @@ export async function getDirectoryUserByUsername(username: string) {
   const rows = await queryRows<DirectoryUserRecord & RowDataPacket>(
     `SELECT * FROM directory_users WHERE username = :username LIMIT 1`,
     { username: username.trim() },
+  );
+  return rows[0] || null;
+}
+
+export async function getDirectoryUserByEmail(email: string) {
+  const rows = await queryRows<DirectoryUserRecord & RowDataPacket>(
+    `SELECT * FROM directory_users WHERE LOWER(email) = LOWER(:email) LIMIT 1`,
+    { email: email.trim() },
+  );
+  return rows[0] || null;
+}
+
+export async function getDirectoryUserById(id: number) {
+  const rows = await queryRows<DirectoryUserRecord & RowDataPacket>(
+    `SELECT * FROM directory_users WHERE id = :id LIMIT 1`,
+    { id },
   );
   return rows[0] || null;
 }

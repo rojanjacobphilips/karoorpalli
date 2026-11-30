@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createMailTransport, MAIL } from "@/lib/mail";
+import { MAIL, sendSmtpMail } from "@/lib/mail";
 import { turnstileEnabled, verifyTurnstileToken } from "@/lib/turnstile";
 
 type FormPayload = Record<string, unknown>;
@@ -114,8 +114,7 @@ export async function POST(request: Request) {
 
   console.info("[karoorpalli form]", type, { name, email, to });
 
-  const transport = createMailTransport();
-  if (!transport) {
+  if (!process.env.SMTP_PASS) {
     if (process.env.NODE_ENV === "production") {
       console.error("[karoorpalli form] SMTP_PASS is not set");
       return NextResponse.json({ ok: false, error: "mail_not_configured" }, { status: 503 });
@@ -124,10 +123,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    await transport.sendMail({
-      from: MAIL.from,
+    await sendSmtpMail({
       to,
-      replyTo: email || undefined,
       subject,
       text,
     });

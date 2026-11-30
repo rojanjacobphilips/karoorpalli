@@ -143,6 +143,12 @@ export function Header({ locale, pathname }: { locale: Locale; pathname: string 
             </Link>
           </div>
           <Link
+            href={localizedPath(locale, "/parishioners/login")}
+            className="hidden rounded-full border border-maroon/20 px-3 py-2 text-sm font-semibold text-maroon hover:bg-ivory-deep md:inline-flex"
+          >
+            {locale === "ml" ? "ലോഗിൻ" : "Login"}
+          </Link>
+          <Link
             href={localizedPath(locale, "/offerings")}
             className="hidden rounded-full bg-gold px-4 py-2 text-sm font-semibold text-maroon-deep shadow-sm hover:bg-gold-light md:inline-flex"
           >
@@ -209,8 +215,15 @@ export function Header({ locale, pathname }: { locale: Locale; pathname: string 
               </div>
             ))}
             <Link
+              href={localizedPath(locale, "/parishioners/login")}
+              className="mt-4 rounded-full border border-maroon px-4 py-3 text-center font-semibold text-maroon"
+              onClick={() => setOpen(false)}
+            >
+              {locale === "ml" ? "ലോഗിൻ" : "Login"}
+            </Link>
+            <Link
               href={localizedPath(locale, "/offerings")}
-              className="mt-4 rounded-full bg-gold px-4 py-3 text-center font-semibold text-maroon-deep"
+              className="mt-3 rounded-full bg-gold px-4 py-3 text-center font-semibold text-maroon-deep"
               onClick={() => setOpen(false)}
             >
               {t(ui.donate)}

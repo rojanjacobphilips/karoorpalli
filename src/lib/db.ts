@@ -21,6 +21,8 @@ export function getPool() {
       waitForConnections: true,
       connectionLimit: 5,
       namedPlaceholders: true,
+      // Keep DATE/DATETIME as strings so form date inputs get YYYY-MM-DD
+      dateStrings: true,
       timezone: "Z",
     });
   }
@@ -109,6 +111,39 @@ CREATE TABLE IF NOT EXISTS directory_otps (
   consumed_at TIMESTAMP NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_directory_otps_email_purpose (email, purpose)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS directory_password_resets (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  token_hash VARCHAR(255) NOT NULL,
+  expires_at TIMESTAMP NOT NULL,
+  consumed_at TIMESTAMP NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_directory_password_resets_token (token_hash),
+  KEY idx_directory_password_resets_user (user_id),
+  CONSTRAINT fk_directory_password_resets_user FOREIGN KEY (user_id) REFERENCES directory_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS directory_change_requests (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  member_id INT UNSIGNED NOT NULL,
+  family_id INT UNSIGNED NOT NULL,
+  action ENUM('update_member','add_member','delete_member') NOT NULL,
+  target_member_id INT UNSIGNED NULL,
+  payload_json JSON NOT NULL,
+  summary VARCHAR(500) NOT NULL,
+  status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+  reviewed_at TIMESTAMP NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_directory_change_requests_status (status),
+  KEY idx_directory_change_requests_user (user_id),
+  CONSTRAINT fk_directory_change_requests_user FOREIGN KEY (user_id) REFERENCES directory_users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_directory_change_requests_member FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE,
+  CONSTRAINT fk_directory_change_requests_family FOREIGN KEY (family_id) REFERENCES families(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 `;
 

@@ -68,7 +68,7 @@ Ask the developer to create these as Sanity roles. Do not give Obituary Editor r
 
 ## Forms
 
-Contact, prayer requests, appointments, event registration, condolences, offerings notices and newsletter signups go to `/api/forms` via Hostinger SMTP (`prayers@karoorpalli.com`). Prayer / appointments → `vicar@karoorpalli.com`; offerings → `trustee@karoorpalli.com`; other forms → `secretary@karoorpalli.com`. Requires `SMTP_PASS` in production. CAPTCHA uses Cloudflare Turnstile when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set.
+Contact, prayer requests, appointments, event registration, condolences, offerings notices and newsletter signups go to `/api/forms` via Hostinger SMTP (prefer `noreply@karoorpalli.com` as the sending identity once that mailbox exists). Prayer / appointments → `vicar@karoorpalli.com`; offerings → `trustee@karoorpalli.com`; other forms → `secretary@karoorpalli.com`. Parish copies of directory alerts also go to `prayers@` / `ADMIN_NOTIFY_EMAIL`. Requires `SMTP_PASS` in production. If local Hostinger mailboxes receive mail but Gmail/external do not, check hPanel → Emails → Email Logs → Delivery (look for Rejected / Failed / “Outbound sending is disabled”). CAPTCHA uses Cloudflare Turnstile when Turnstile keys are set.
 
 ## Photographs
 

@@ -7,12 +7,21 @@ import {
   createUserForMemberAction,
   deleteUserAction,
   resetUserPasswordAction,
-  setUserStatusAction,
 } from "../actions";
 
-export default async function AdminDirectoryUsersPage() {
+export default async function AdminDirectoryUsersPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   if (!(await isAdminAuthenticated())) redirect("/admin/login");
   if (!dbConfigured()) redirect("/admin/directory");
+
+  const sp = await searchParams;
+  const decided = typeof sp.decided === "string" ? sp.decided : "";
+  const mail = typeof sp.mail === "string" ? sp.mail : "";
+  const mailedTo = typeof sp.to === "string" ? sp.to : "";
+  const reason = typeof sp.reason === "string" ? sp.reason : "";
 
   const users = await listDirectoryUsers();
   const families = await listFamilies();
@@ -36,6 +45,26 @@ export default async function AdminDirectoryUsersPage() {
       </p>
       <h2 className="mt-2 font-serif text-3xl text-maroon">Directory login users</h2>
       <p className="mt-2 text-muted">Approve registrations and manage member accounts.</p>
+
+      {mail === "sent" ? (
+        <p className="mt-4 rounded-2xl bg-green-50 px-4 py-3 text-sm text-green-900">
+          Account {decided || "updated"}. Mail server accepted a notification to{" "}
+          <strong>{mailedTo || "member"}</strong>. If Gmail does not show it, check All Mail /{" "}
+          <strong>prayers@</strong> Sent/bounces, and set <code>RESEND_API_KEY</code> for reliable delivery.
+        </p>
+      ) : null}
+      {mail === "failed" ? (
+        <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-800">
+          Account {decided || "updated"}, but the approval email failed
+          {reason ? `: ${reason}` : "."} Check SMTP settings and try Approve again.
+        </p>
+      ) : null}
+      {mail === "skipped" && decided === "approved" ? (
+        <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          Account approved, but no notification email was sent
+          {reason ? ` (${reason})` : ""}.
+        </p>
+      ) : null}
 
       <section className="mt-8 rounded-3xl bg-white p-5 shadow-sm">
         <h3 className="font-serif text-2xl text-maroon">Create login for a member</h3>
@@ -101,16 +130,16 @@ export default async function AdminDirectoryUsersPage() {
               </div>
               <div className="flex flex-wrap gap-2">
                 {user.status !== "approved" ? (
-                  <form action={setUserStatusAction}>
+                  <form method="post" action="/api/admin/directory/set-user-status">
                     <input type="hidden" name="id" value={user.id} />
                     <input type="hidden" name="status" value="approved" />
                     <button type="submit" className="text-sm text-green-800">
-                      Approve
+                      Approve &amp; email
                     </button>
                   </form>
                 ) : null}
                 {user.status !== "rejected" ? (
-                  <form action={setUserStatusAction}>
+                  <form method="post" action="/api/admin/directory/set-user-status">
                     <input type="hidden" name="id" value={user.id} />
                     <input type="hidden" name="status" value="rejected" />
                     <button type="submit" className="text-sm text-amber-800">
@@ -119,7 +148,7 @@ export default async function AdminDirectoryUsersPage() {
                   </form>
                 ) : null}
                 {user.status !== "deactivated" ? (
-                  <form action={setUserStatusAction}>
+                  <form method="post" action="/api/admin/directory/set-user-status">
                     <input type="hidden" name="id" value={user.id} />
                     <input type="hidden" name="status" value="deactivated" />
                     <button type="submit" className="text-sm text-amber-800">
@@ -127,11 +156,11 @@ export default async function AdminDirectoryUsersPage() {
                     </button>
                   </form>
                 ) : (
-                  <form action={setUserStatusAction}>
+                  <form method="post" action="/api/admin/directory/set-user-status">
                     <input type="hidden" name="id" value={user.id} />
                     <input type="hidden" name="status" value="approved" />
                     <button type="submit" className="text-sm text-green-800">
-                      Reactivate
+                      Reactivate &amp; email
                     </button>
                   </form>
                 )}

@@ -14,7 +14,7 @@ Point the domain in Vercel → Project → Settings → Domains. SSL is automati
 
 ## Email
 
-Forms post to `/api/forms` and are sent via Hostinger SMTP (`prayers@karoorpalli.com`).
+Forms post to `/api/forms` and are sent via Hostinger SMTP (`noreply@karoorpalli.com` once that mailbox exists; otherwise `prayers@`).
 
 Set env (Vercel + `.env.local`):
 
@@ -22,9 +22,11 @@ Set env (Vercel + `.env.local`):
 | --- | --- |
 | `SMTP_HOST` | `smtp.hostinger.com` |
 | `SMTP_PORT` | `465` |
-| `SMTP_USER` | `prayers@karoorpalli.com` |
+| `SMTP_USER` | `noreply@karoorpalli.com` (must be a real Hostinger mailbox + matching `SMTP_PASS`) |
 | `SMTP_PASS` | mailbox password (never commit) |
-| `FORM_FROM_EMAIL` | `Karoor Palli <prayers@karoorpalli.com>` |
+| `FORM_FROM_EMAIL` | `Karoor Palli <noreply@karoorpalli.com>` (must match `SMTP_USER`) |
+| `ADMIN_NOTIFY_EMAIL` | `prayers@karoorpalli.com` (parish copies; not the SMTP identity) |
+| `RESEND_API_KEY` | Optional — use for reliable delivery to Gmail/external inboxes |
 | `FORM_NOTIFY_EMAIL` | `secretary@karoorpalli.com` |
 | `PRAYER_NOTIFY_EMAIL` | `vicar@karoorpalli.com` |
 

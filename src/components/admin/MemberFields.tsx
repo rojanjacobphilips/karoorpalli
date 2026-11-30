@@ -1,9 +1,10 @@
 import { LIVING_COUNTRIES } from "@/lib/directory/countries";
+import { toDateOnly } from "@/lib/directory/dates";
 import { BLOOD_GROUPS } from "@/lib/directory/types";
 
 type Props = {
   prefix?: string;
-  defaults?: Partial<Record<string, string | number | null | undefined>>;
+  defaults?: Partial<Record<string, string | number | Date | null | undefined>>;
   includeRelationship?: boolean;
   includeNotes?: boolean;
   headMode?: boolean;
@@ -152,7 +153,7 @@ export function MemberFields({
         <input
           type="date"
           name="membership_started_on"
-          defaultValue={val(defaults, "membership_started_on").slice(0, 10)}
+          defaultValue={toDateOnly(defaults.membership_started_on) || ""}
           className="w-full rounded-xl border border-maroon/20 bg-white px-3 py-2"
         />
       </label>

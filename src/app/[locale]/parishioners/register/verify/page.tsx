@@ -32,8 +32,8 @@ export default async function ParishionersVerifyPage({
       locale={locale}
       title={{ en: "Verify & set password", ml: "OTP സ്ഥിരീകരിച്ച് പാസ്‌വേഡ്" }}
       body={{
-        en: "Enter the email OTP, then choose a username and password. An admin must approve before you can open the directory.",
-        ml: "OTP നൽകി യൂസർനെയിം/പാസ്‌വേഡ് സജ്ജമാക്കുക. അംഗീകാരത്തിന് ശേഷം ഡയറക്ടറി തുറക്കാം.",
+        en: "Email OTP verification is required. Then set username and password. Parish admin approval is still needed before you can open the directory.",
+        ml: "ഇമെയിൽ OTP നിർബന്ധം. ശേഷം യൂസർനെയിം/പാസ്‌വേഡ് സജ്ജമാക്കുക. അംഗീകാരത്തിന് ശേഷം ഡയറക്ടറി തുറക്കാം.",
       }}
     >
       <p className="mt-4 rounded-2xl bg-ivory-deep/60 px-4 py-3 text-sm text-muted">{message}</p>

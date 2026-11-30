@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { dbConfigured } from "@/lib/db";
 import { hashPassword } from "@/lib/directory/crypto";
+import { decideChangeRequest } from "@/lib/directory/change-requests";
+import { notifyOffice, sendSignupApprovedEmail, sendSignupReceivedEmail } from "@/lib/directory/mail";
 import {
   createDirectoryUser,
   createFamilyWithHead,
@@ -12,6 +14,7 @@ import {
   deleteDirectoryUser,
   deleteFamily,
   deleteMember,
+  getDirectoryUserById,
   getDirectoryUserByMemberId,
   getMember,
   setDirectoryUserStatus,
@@ -21,6 +24,7 @@ import {
   updateFamily,
   updateMember,
 } from "@/lib/directory/repository";
+import { toDateOnly } from "@/lib/directory/dates";
 import type { MembershipStatus, UserStatus } from "@/lib/directory/types";
 
 async function requireAdmin() {
@@ -63,7 +67,7 @@ export async function saveFamilyAction(formData: FormData) {
     profession: str(formData, "profession"),
     church_code: str(formData, "church_code"),
     membership_status: membershipStatus(formData),
-    membership_started_on: str(formData, "membership_started_on") || null,
+    membership_started_on: toDateOnly(str(formData, "membership_started_on")),
     blood_group: str(formData, "blood_group"),
     location: str(formData, "location"),
     country: str(formData, "country"),
@@ -130,7 +134,7 @@ export async function saveMemberAction(formData: FormData) {
     profession: str(formData, "profession"),
     church_code: str(formData, "church_code"),
     membership_status: membershipStatus(formData),
-    membership_started_on: str(formData, "membership_started_on") || null,
+    membership_started_on: toDateOnly(str(formData, "membership_started_on")),
     blood_group: str(formData, "blood_group"),
     location: str(formData, "location"),
     country: str(formData, "country"),
@@ -183,15 +187,31 @@ export async function createUserForMemberAction(formData: FormData) {
   const member = await getMember(memberId);
   if (!member) throw new Error("Member not found");
 
+  const accountEmail = email || member.email || "";
   await createDirectoryUser({
     memberId,
     username,
-    email: email || member.email || "",
+    email: accountEmail,
     mobile: mobile || member.mobile || undefined,
     passwordHash: hashPassword(password),
     status: approve ? "approved" : "pending",
     emailVerified: true,
   });
+  if (accountEmail) {
+    try {
+      if (approve) {
+        await sendSignupApprovedEmail(accountEmail, username);
+      } else {
+        await sendSignupReceivedEmail(accountEmail, username);
+        await notifyOffice(
+          "Karoor Palli — new directory account (admin created)",
+          `Pending approval.\nUsername: ${username}\nEmail: ${accountEmail}`,
+        );
+      }
+    } catch (err) {
+      console.error("[admin create user] email failed", err instanceof Error ? err.message : err);
+    }
+  }
   revalidateDirectory();
   redirect("/admin/directory/users");
 }
@@ -201,9 +221,54 @@ export async function setUserStatusAction(formData: FormData) {
   const id = Number(str(formData, "id"));
   const status = str(formData, "status") as UserStatus;
   if (!id || !["pending", "approved", "rejected", "deactivated"].includes(status)) return;
+
+  const user = await getDirectoryUserById(id);
   await setDirectoryUserStatus(id, status);
+
+  let mail: "sent" | "failed" | "skipped" = "skipped";
+  let mailedTo = "";
+  let mailError = "";
+
+  if (status === "approved") {
+    const email = String(user?.email || "").trim();
+    if (!email.includes("@")) {
+      mail = "skipped";
+      mailError = "No email on account";
+    } else {
+      try {
+        await sendSignupApprovedEmail(email, user!.username);
+        mail = "sent";
+        mailedTo = email;
+      } catch (err) {
+        mail = "failed";
+        mailError = err instanceof Error ? err.message : "SMTP send failed";
+        console.error("[admin setUserStatus] approval email failed", mailError);
+      }
+    }
+  }
+
   revalidateDirectory();
-  redirect("/admin/directory/users");
+  const params = new URLSearchParams({ decided: status, mail });
+  if (mailedTo) params.set("to", mailedTo);
+  if (mailError) params.set("reason", mailError);
+  redirect(`/admin/directory/users?${params.toString()}`);
+}
+
+export async function decideChangeRequestAction(formData: FormData) {
+  await requireAdmin();
+  const id = Number(str(formData, "id"));
+  const decision = str(formData, "decision");
+  if (!id || (decision !== "approved" && decision !== "rejected")) return;
+  const result = await decideChangeRequest(id, decision);
+  revalidateDirectory();
+  revalidatePath("/admin/directory/requests");
+  const params = new URLSearchParams({
+    decided: decision,
+    mail: result.mailStatus,
+  });
+  if (result.mailedTo) params.set("to", result.mailedTo);
+  if (result.mailError) params.set("reason", result.mailError);
+  redirect(`/admin/directory/requests?${params.toString()}`);
 }
 
 export async function resetUserPasswordAction(formData: FormData) {

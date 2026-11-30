@@ -1,7 +1,7 @@
 import type { RowDataPacket } from "mysql2";
 import { execute, queryRows } from "@/lib/db";
 import { generateOtpCode, hashOtp } from "@/lib/directory/crypto";
-import { MAIL, createMailTransport } from "@/lib/mail";
+import { sendDirectoryOtpEmail } from "@/lib/directory/mail";
 
 type OtpRow = RowDataPacket & {
   id: number;
@@ -41,19 +41,7 @@ export async function issueEmailOtp(input: {
     },
   );
 
-  const transport = createMailTransport();
-  if (!transport) {
-    throw new Error("SMTP is not configured. Set SMTP_PASS to send OTP emails.");
-  }
-
-  await transport.sendMail({
-    from: MAIL.from,
-    to: email,
-    subject: "Karoor Palli directory verification code",
-    text: `Your verification code is ${code}. It expires in 10 minutes.\n\nIf you did not request this, ignore this email.`,
-    html: `<p>Your verification code is <strong>${code}</strong>.</p><p>It expires in 10 minutes.</p>`,
-  });
-
+  await sendDirectoryOtpEmail(email, code);
   return { email, expiresAt };
 }
 
