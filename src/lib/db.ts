@@ -1,4 +1,10 @@
-import mysql, { type Pool, type RowDataPacket, type ResultSetHeader } from "mysql2/promise";
+import mysql, {
+  type Pool,
+  type RowDataPacket,
+  type ResultSetHeader,
+  type QueryValues,
+  type ExecuteValues,
+} from "mysql2/promise";
 
 let pool: Pool | null = null;
 let schemaReady: Promise<void> | null = null;
@@ -178,14 +184,14 @@ export async function ensureDirectorySchema() {
   return schemaReady;
 }
 
-export async function queryRows<T extends RowDataPacket>(sql: string, params?: Record<string, unknown> | unknown[]) {
+export async function queryRows<T extends RowDataPacket>(sql: string, params?: QueryValues) {
   await ensureDirectorySchema();
   const [rows] = await getPool().query<T[]>(sql, params);
   return rows;
 }
 
-export async function execute(sql: string, params?: Record<string, unknown> | unknown[]) {
+export async function execute(sql: string, params?: ExecuteValues) {
   await ensureDirectorySchema();
-  const [result] = await getPool().execute<ResultSetHeader>(sql, params);
+  const [result] = await getPool().execute<ResultSetHeader>(sql, params ?? []);
   return result;
 }
