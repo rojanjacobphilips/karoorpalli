@@ -1370,28 +1370,28 @@ organisations.sort(
 
 export const galleryPreview = [
   {
-    src: "https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&fit=crop&w=800&q=80",
-    alt: { en: "Placeholder church nave", ml: "പ്ലേസ്‌ഹോൾഡർ ദേവാലയം" },
+    src: "/church/right-side-day.jpg",
+    alt: { en: "Karoor Palli in daylight", ml: "പകൽ വെളിച്ചത്തിൽ കാരൂർ പള്ളി" },
   },
   {
-    src: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=800&q=80",
-    alt: { en: "Placeholder candles", ml: "പ്ലേസ്‌ഹോൾഡർ മെഴുകുതിരി" },
+    src: "/church/sanctuary-nave.jpg",
+    alt: { en: "Nave and sanctuary", ml: "നാവും മദ്ബഹയും" },
   },
   {
-    src: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=80",
-    alt: { en: "Placeholder gathering", ml: "പ്ലേസ്‌ഹോൾഡർ കൂട്ടായ്മ" },
+    src: "/church/feast-st-peter.jpg",
+    alt: { en: "Feast of St. Peter", ml: "വിശുദ്ധ പത്രോസിന്റെ തിരുനാൾ" },
   },
   {
-    src: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80",
-    alt: { en: "Placeholder landscape", ml: "പ്ലേസ്‌ഹോൾഡർ നാട്" },
+    src: "/gallery/after-renovation/01.jpg",
+    alt: { en: "After renovation", ml: "നവീകരണത്തിന് ശേഷം" },
   },
   {
-    src: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80",
-    alt: { en: "Placeholder light through trees", ml: "പ്ലേസ്‌ഹോൾഡർ പ്രകാശം" },
+    src: "/gallery/st-george-chapel-consecration/01.jpg",
+    alt: { en: "St. George Chapel consecration", ml: "വിശുദ്ധ ഗീവർഗീസ് ചാപ്പൽ കൂദാശ" },
   },
   {
-    src: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=800&q=80",
-    alt: { en: "Placeholder feast table", ml: "പ്ലേസ്‌ഹോൾഡർ വിരുന്ന്" },
+    src: "/gallery/peters-hand-lucky-draw/01.jpg",
+    alt: { en: "Peters Hand lucky draw", ml: "പീറ്റേഴ്‌സ് ഹാൻഡ് ലക്കി ഡ്രോ" },
   },
 ];
 

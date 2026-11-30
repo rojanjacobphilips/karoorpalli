@@ -9,6 +9,11 @@ const cards = [
   { href: "/admin/obituary", title: "Obituaries", body: "Publish remembrance notices with photo and funeral details." },
   { href: "/admin/gallery", title: "Gallery", body: "Create albums and list photo/video URLs." },
   { href: "/admin/videos", title: "Videos", body: "Add YouTube IDs, Facebook reels or file paths." },
+  {
+    href: "/admin/directory",
+    title: "Directory",
+    body: "Families, members, registration approval and login users.",
+  },
 ];
 
 export default async function AdminHomePage() {

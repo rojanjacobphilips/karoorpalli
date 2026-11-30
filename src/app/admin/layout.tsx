@@ -7,6 +7,8 @@ const nav = [
   { href: "/admin/obituary", label: "Obituaries" },
   { href: "/admin/gallery", label: "Gallery" },
   { href: "/admin/videos", label: "Videos" },
+  { href: "/admin/directory", label: "Directory" },
+  { href: "/admin/directory/users", label: "Dir. users" },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

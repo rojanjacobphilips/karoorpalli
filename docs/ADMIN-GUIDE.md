@@ -12,9 +12,22 @@ NEXT_PUBLIC_SITE_URL=https://karoorpalli.com
 SANITY_API_WRITE_TOKEN=...
 NEXT_PUBLIC_SANITY_PROJECT_ID=ho1o1388
 NEXT_PUBLIC_SANITY_DATASET=production
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=u582835173_directory
+DB_USER=u582835173_directory
+DB_PASSWORD=...
+MEMBER_SESSION_SECRET=...
+SMTP_PASS=...
 ```
 
 Then rebuild/restart the Node app. Without `ADMIN_PASSWORD`, login shows a config error; without `NEXT_PUBLIC_SITE_URL`, redirects can break behind the proxy.
+
+## Parish directory
+
+- Admin: `/admin/directory` (families & members) and `/admin/directory/users` (approve / deactivate logins).
+- Members: `/en/parishioners` → register (church code + mobile + email → email OTP → username/password) → wait for approval → portal with **Parish directory** (search) and **My profile**.
+- Registration only matches members the office has already entered with that church code, email and mobile.
 
 Until the project ID is set, those pages keep using the bilingual fallback in `src/content/site.ts`.
 
