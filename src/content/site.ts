@@ -2502,8 +2502,8 @@ export const pagesCopy = {
   architecture: {
     title: { en: "Church building and architecture", ml: "ദേവാലയവും വാസ്തുവിദ്യയും" },
     body: {
-      en: "A description of the sanctuary, madbaha, narthex, bell tower, parish hall and cemetery approach will sit here. Until measured drawings and photographs arrive, this page holds the structure for that story — the eastward altar, the Orthodox cross, and the space where Karoor prays.",
-      ml: "മദ്ബഹാ, നാർതെക്സ്, മണിമാളിക, പള്ളി ഹാൾ, ശ്മശാനം എന്നിവയുടെ വിവരണം ഇവിടെ വരും. ഫോട്ടോകൾ ലഭിക്കുന്നതുവരെ ഈ ഘടന നിലനിർത്തുന്നു.",
+      en: "The church stands beside the parish cemetery, reached through the gate on the Karoor road. A bell tower rises over the west front. Inside, the nave and galleries face the eastward Madbaha, with carved arches, icons, and the cross before the altar.\n\nTap a photograph to view it larger.",
+      ml: "കാരൂർ റോഡിലെ കവാടത്തിലൂടെ എത്തുന്ന ദേവാലയം ഇടവകാ ശ്മശാനത്തിന്റെ അരികിലാണ്. പടിഞ്ഞാറേ മുഖത്തിനു മുകളിൽ മണിഗോപുരം ഉയരുന്നു. ഉള്ളിൽ നാവും ഗാലറികളും കിഴക്കോട്ടുള്ള മദ്ബഹയെ അഭിമുഖീകരിക്കുന്നു — കൊത്തുപണി ആർച്ചുകൾ, ഐക്കണുകൾ, അൾത്താരയ്ക്ക് മുന്നിലെ കുരിശ്.\n\nചിത്രത്തിൽ ടാപ്പ് ചെയ്ത് വലുതാക്കാം.",
     },
   },
   cemetery: {
@@ -2535,6 +2535,123 @@ export const pagesCopy = {
     },
   },
 };
+
+export const architecturePhotos = [
+  {
+    src: "/church/architecture/aerial.jpg",
+    width: 1024,
+    height: 576,
+    wide: true,
+    alt: {
+      en: "Aerial view of St. Peter's Orthodox Church, Karoor, with the cemetery and parish grounds",
+      ml: "കാരൂർ സെന്റ് പീറ്റേഴ്‌സ് ഓർത്തഡോക്സ് പള്ളി — ശ്മശാനവും മുറ്റവും ആകാശദൃശ്യം",
+    },
+    caption: {
+      en: "The church, cemetery and grounds",
+      ml: "ദേവാലയം, ശ്മശാനം, മുറ്റം",
+    },
+  },
+  {
+    src: "/church/architecture/gate.jpg",
+    width: 768,
+    height: 1024,
+    alt: {
+      en: "The gate of St. Peter's Orthodox Church, Karoor",
+      ml: "സെന്റ് പീറ്റേഴ്‌സ് ഓർത്തഡോക്സ് ചർച്ച് കാരൂർ — കവാടം",
+    },
+    caption: { en: "The parish gate", ml: "ഇടവകാ കവാടം" },
+  },
+  {
+    src: "/church/architecture/facade.jpg",
+    width: 834,
+    height: 1024,
+    alt: {
+      en: "West front of the church, with the processional cross and entrance stairs",
+      ml: "ദേവാലയത്തിന്റെ പടിഞ്ഞാറേ മുഖം — പ്രദക്ഷിണ കുരിശും പ്രവേശന പടികളും",
+    },
+    caption: { en: "The west front", ml: "പടിഞ്ഞാറേ മുഖം" },
+  },
+  {
+    src: "/church/architecture/bell-tower.jpg",
+    width: 768,
+    height: 1024,
+    alt: { en: "The bell tower and spire", ml: "മണിഗോപുരവും ഗോപുരവും" },
+    caption: { en: "The bell tower", ml: "മണിഗോപുരം" },
+  },
+  {
+    src: "/church/architecture/facade-cross.jpg",
+    width: 768,
+    height: 1024,
+    alt: {
+      en: "Gilded cross and carved stonework above the church front",
+      ml: "ദേവാലയ മുഖത്തിനു മുകളിലെ സ്വർണ്ണ കുരിശും കൊത്തുപണിയും",
+    },
+    caption: { en: "Cross above the front", ml: "മുഖത്തിനു മുകളിലെ കുരിശ്" },
+  },
+  {
+    src: "/church/architecture/exterior-shrine.jpg",
+    width: 572,
+    height: 308,
+    wide: true,
+    alt: {
+      en: "Exterior shrine with icons on the church wall",
+      ml: "ദേവാലയ ഭിത്തിയിലെ ഐക്കണുകളുടെ പുറം തിരുസന്നിധി",
+    },
+    caption: { en: "Icons on the outer wall", ml: "പുറം ഭിത്തിയിലെ ഐക്കണുകൾ" },
+  },
+  {
+    src: "/church/architecture/nave.jpg",
+    width: 1024,
+    height: 682,
+    wide: true,
+    alt: {
+      en: "The nave, side galleries, and the cross above the congregation",
+      ml: "നാവ്, വശത്തെ ഗാലറികൾ, ജനങ്ങളുടെ മുകളിലെ കുരിശ്",
+    },
+    caption: { en: "The nave and galleries", ml: "നാവും ഗാലറികളും" },
+  },
+  {
+    src: "/church/architecture/sanctuary.jpg",
+    width: 1024,
+    height: 682,
+    wide: true,
+    alt: {
+      en: "The sanctuary, looking toward the Madbaha",
+      ml: "മദ്ബഹയിലേക്കുള്ള ദേവാലയ ദൃശ്യം",
+    },
+    caption: { en: "Looking toward the Madbaha", ml: "മദ്ബഹയിലേക്ക്" },
+  },
+  {
+    src: "/church/architecture/madbaha.jpg",
+    width: 682,
+    height: 1024,
+    alt: {
+      en: "The Madbaha, with Christ, the cross, and the dove",
+      ml: "മദ്ബഹ — ക്രിസ്തു, കുരിശ്, പ്രാവ്",
+    },
+    caption: { en: "The Madbaha", ml: "മദ്ബഹ" },
+  },
+  {
+    src: "/church/architecture/altar.jpg",
+    width: 768,
+    height: 1024,
+    alt: {
+      en: "The altar, with candles, icons, and the cross",
+      ml: "അൾത്താര — മെഴുകുതിരികൾ, ഐക്കണുകൾ, കുരിശ്",
+    },
+    caption: { en: "The altar", ml: "അൾത്താര" },
+  },
+  {
+    src: "/church/architecture/candle-stands.jpg",
+    width: 768,
+    height: 1024,
+    alt: {
+      en: "Carved wooden candle stands before the altar",
+      ml: "അൾത്താരയ്ക്ക് മുന്നിലെ മരം കൊത്തുപണി മെഴുകുതിരി സ്തംഭങ്ങൾ",
+    },
+    caption: { en: "Carved candle stands", ml: "കൊത്തുപണി മെഴുകുതിരി സ്തംഭങ്ങൾ" },
+  },
+];
 
 export const parishChapels = [
   {

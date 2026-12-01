@@ -8,6 +8,10 @@ import type { Locale } from "@/lib/i18n";
 type GalleryImage = {
   src: string;
   alt: { en: string; ml: string };
+  caption?: { en: string; ml: string };
+  width?: number;
+  height?: number;
+  wide?: boolean;
   type?: "image" | "video";
 };
 
@@ -44,7 +48,15 @@ function GalleryVideo({ src, label }: { src: string; label: string }) {
   );
 }
 
-export function GalleryGrid({ locale, images }: { locale: Locale; images: GalleryImage[] }) {
+export function GalleryGrid({
+  locale,
+  images,
+  layout = "masonry",
+}: {
+  locale: Locale;
+  images: GalleryImage[];
+  layout?: "masonry" | "grid";
+}) {
   const [active, setActive] = useState<number | null>(null);
   const current = active != null ? images[active] : null;
   const videoOnly = images.every((img) => img.type === "video");
@@ -87,7 +99,15 @@ export function GalleryGrid({ locale, images }: { locale: Locale; images: Galler
 
   return (
     <>
-      <div className={videoOnly ? "mx-auto mt-8 max-w-md" : "masonry mt-8"}>
+      <div
+        className={
+          videoOnly
+            ? "mx-auto mt-8 max-w-md"
+            : layout === "grid"
+              ? "mt-8 grid gap-6 sm:grid-cols-2"
+              : "masonry mt-8"
+        }
+      >
         {images.map((img, index) =>
           img.type === "video" ? (
             <GalleryVideo key={img.src} src={img.src} label={img.alt[locale]} />
@@ -95,17 +115,24 @@ export function GalleryGrid({ locale, images }: { locale: Locale; images: Galler
             <button
               key={img.src}
               type="button"
-              className="mb-4 block w-full"
+              className={
+                layout === "grid"
+                  ? `block w-full text-left ${img.wide ? "sm:col-span-2" : ""}`
+                  : "mb-4 block w-full"
+              }
               onClick={() => setActive(index)}
             >
               <Image
                 src={img.src}
                 alt={img.alt[locale]}
-                width={1024}
-                height={768}
+                width={img.width ?? 1024}
+                height={img.height ?? 768}
                 loading="lazy"
-                className="w-full rounded-2xl"
+                className="h-auto w-full rounded-2xl"
               />
+              {img.caption ? (
+                <span className="mt-2 block text-left text-sm text-muted">{img.caption[locale]}</span>
+              ) : null}
             </button>
           ),
         )}
@@ -155,9 +182,9 @@ export function GalleryGrid({ locale, images }: { locale: Locale; images: Galler
           <Image
             src={current.src}
             alt={current.alt[locale]}
-            width={1400}
-            height={900}
-            className="max-h-[90vh] w-auto rounded-2xl object-contain"
+            width={current.width ?? 1400}
+            height={current.height ?? 900}
+            className="max-h-[90vh] w-auto max-w-full rounded-2xl object-contain"
             onClick={(event) => event.stopPropagation()}
           />
         </div>
